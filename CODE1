@@ -1,0 +1,88 @@
+int m1=4,m2=5,m3=6,m4=7;
+int enA=10,enB=11;
+int ir1=2,ir2=3;
+void setup() 
+{
+Serial.begin(9600);
+pinMode(ir1,INPUT);
+pinMode(ir2,INPUT);
+pinMode(m1,OUTPUT);
+pinMode(m2,OUTPUT);
+pinMode(m3,OUTPUT);
+pinMode(m4,OUTPUT);
+pinMode(enA,OUTPUT);
+pinMode(enB,OUTPUT);
+analogWrite(enA,180);
+analogWrite(enB,180);
+
+}
+void fwd()
+{
+//analogWrite(enA,180);
+//analogWrite(enB,180);
+digitalWrite(m1,HIGH);
+digitalWrite(m2,LOW);
+digitalWrite(m3,HIGH);
+digitalWrite(m4,LOW);
+Serial.println("Forward");  
+}
+void rev()
+{
+//analogWrite(enA,180);
+//analogWrite(enB,180);
+digitalWrite(m1,LOW);
+digitalWrite(m2,HIGH);
+digitalWrite(m3,LOW);
+digitalWrite(m4,HIGH);
+Serial.println("Backward");  
+}
+void left()
+{
+//analogWrite(enA,180);
+//analogWrite(enB,180);
+digitalWrite(m1,HIGH);
+digitalWrite(m2,LOW);
+digitalWrite(m3,LOW);
+digitalWrite(m4,LOW);
+Serial.println("Left");  
+}
+void right()
+{
+//analogWrite(enA,180);
+//analogWrite(enB,180);
+digitalWrite(m1,LOW);
+digitalWrite(m2,LOW);
+digitalWrite(m3,HIGH);
+digitalWrite(m4,LOW);
+Serial.println("right");  
+}
+void stop1()
+{
+//analogWrite(enA,180);
+//analogWrite(enB,180);
+digitalWrite(m1,LOW);
+digitalWrite(m2,LOW);
+digitalWrite(m3,LOW);
+digitalWrite(m4,LOW);
+Serial.println("Stop1");  
+}
+void loop() 
+{
+if(digitalRead(ir1)==0 && digitalRead(ir2)==0)
+{
+  fwd();
+}
+else if(digitalRead(ir1)==0 && digitalRead(ir2)==1)
+{
+  left();
+}
+else if(digitalRead(ir1)==1 && digitalRead(ir2)==0)
+{
+  right();
+}
+else if(digitalRead(ir1)==1 && digitalRead(ir2)==1)
+{
+  Serial.println("stop command");
+  stop1();
+}
+}
